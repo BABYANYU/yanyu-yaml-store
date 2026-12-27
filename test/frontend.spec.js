@@ -78,7 +78,9 @@ for (const path of ["/", "/index", "/index.html"]) {
     visibleOutsideDetails("paste-textarea")
     expect(byId("submit-button")[0].tag).toBe("button")
     expect(byId("submit-button")[0].attrs.type).toBe("button")
-    for (const id of ["paste-expiration-input", "paste-passwd-input", "paste-admin-url-input"]) {
+    for (const value of ["short", "long", "custom", "admin"]) visibleOutsideDetails("paste-url-" + value + "-radio")
+    expect(html).toContain("data:image/webp;base64,UklG")
+    for (const id of ["paste-expiration-input", "paste-passwd-input"]) {
       expect(byId(id)[0].ancestors.map(node => node.attrs.id)).toContain("advanced-settings")
     }
     expect(byId("uploaded-admin-url")[0].ancestors.map(node => node.attrs.id)).toContain("management-links")

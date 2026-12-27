@@ -1,6 +1,7 @@
 import { makeMarkdown } from "./markdown.js"
 
 import indexHtml from "../../frontend/index.html"
+import hubImage from "../../frontend/hub.webp.txt"
 import styleCss from "../../frontend/style.css"
 import typographyCss from "../../frontend/typography.css"
 import indexJs from "../../frontend/index.client.js"
@@ -18,6 +19,7 @@ function indexPage(env) {
   const baseUrlJson = JSON.stringify(String(env.BASE_URL ?? '')).replace(/</g, '\\u003c')
   const script = indexJs.replace('{{BASE_URL_JSON}}', () => baseUrlJson)
   const values = {
+    HUB: hubImage.trim(),
     CSS: typographyCss + "\n" + styleCss,
     INDEX_JS: script,
     BASE_URL: escapeAttribute(env.BASE_URL),
@@ -25,7 +27,7 @@ function indexPage(env) {
     FAVICON: escapeAttribute(env.FAVICON || "/favicon.svg?v=1"),
   }
   // One pass avoids interpreting placeholders or replacement tokens inside values.
-  return indexHtml.replace(/\{\{(CSS|INDEX_JS|BASE_URL|REPO|FAVICON)\}\}/g,
+  return indexHtml.replace(/\{\{(HUB|CSS|INDEX_JS|BASE_URL|REPO|FAVICON)\}\}/g,
     (_, name) => values[name])
 }
 
