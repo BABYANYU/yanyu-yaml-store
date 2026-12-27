@@ -55,3 +55,9 @@ npm run build
 - [MIT 许可](LICENSE)
 - [GitHub 仓库](https://github.com/BABYANYU/yanyu-yaml-store)
 - [问题反馈](https://github.com/BABYANYU/yanyu-yaml-store/issues)
+
+## Telegram 订阅转换
+
+插件发布接口为 `POST /api/plugin/publish`，使用 Bearer 令牌。插件订阅按 `subscription:v1:` 前缀存入 PB，链接为 `/s/` 加 22 位随机字符，默认永久。含远程订阅的链接在读取时重新转换。不要公开令牌、源链接或 KV 数据。
+
+转换代码及其授权见 [src/subscription](src/subscription/NOTICE.md)。使用 npm ci 后执行 npm test 和 npm run build 自动构建引擎，再用已有 Deploy 工作流发布。

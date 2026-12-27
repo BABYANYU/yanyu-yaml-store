@@ -1,0 +1,1 @@
+Conversion engine adapted from BABYANYU/yanyu-sub 47dc664 and Sub-Store 2.44.16 (see vendor/UPSTREAM.json). Relative imports replace the original build aliases. This directory is licensed under AGPL-3.0-only. Source: https://github.com/BABYANYU/yanyu-yaml-store/tree/main/src/subscription

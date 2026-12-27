@@ -22,3 +22,5 @@ coverage
 /audit-local.json
 /wrangler.production.json
 /dist-production/
+
+/src/subscription/engine.generated.js

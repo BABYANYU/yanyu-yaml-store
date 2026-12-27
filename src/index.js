@@ -1,3 +1,4 @@
+import { subscriptionRoute } from './subscription/plugin.js'
 import { WorkerError, } from "./common.js"
 
 import { ALLOWED_METHODS, handleOptions, corsWrapResponse } from "./handlers/handleCors.js"
@@ -7,7 +8,7 @@ import { handleDelete } from "./handlers/handleDelete.js"
 
 export default {
   async fetch(request, env, ctx) {
-    const response = await handleRequest(request, env, ctx)
+    const response = await subscriptionRoute(request, env) ?? await handleRequest(request, env, ctx)
     const headers = new Headers(response.headers)
     headers.set("X-Content-Type-Options", "nosniff")
     if (response.status >= 400 || !["GET", "HEAD", "OPTIONS"].includes(request.method)) {
